@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuarios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Formulario de Registro</h2>
+        <form action="/insertar" method="POST" id="userForm">
+            <div class="input-group">
+                <label>Nombre:</label>
+                <input type="text" name="nombre" id="nombre" required>
+            </div>
+            <div class="input-group">
+                <label>Correo Electrónico:</label>
+                <input type="email" name="correo" id="correo" required>
+            </div>
+            <button type="submit">Enviar Datos</button>
+        </form>
+
+        <hr>
+
+        <h2>Usuarios Registrados</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for usuario in usuarios %}
+                <tr>
+                    <td>{{ usuario.nombre }}</td>
+                    <td>{{ usuario.correo }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
