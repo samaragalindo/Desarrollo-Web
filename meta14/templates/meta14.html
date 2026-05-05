@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Alumnos - Meta14</title>
+    <link rel="stylesheet" href="/static/meta14.css">
+</head>
+<body>
+    <h1>Dashboard de Alumnos</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Calificación</th>
+                <th>Estatus</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for alumno in datos %}
+            <tr>
+                <td>{{ alumno.nombre }}</td>
+                <td>{{ alumno.calificacion }}</td>
+                <td class="{{ 'aprobado' if alumno.estatus == 'Aprobado' else 'reprobado' }}">
+                    {{ alumno.estatus }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="estadisticas">
+        <div class="card">
+            <h3>Promedio</h3>
+            <p class="valor">{{ promedio }}</p>
+        </div>
+        <div class="card">
+            <h3>Calificación Máxima</h3>
+            <p class="valor">{{ maximo }}</p>
+        </div>
+        <div class="card">
+            <h3>Calificación Mínima</h3>
+            <p class="valor">{{ minimo }}</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Práctica Meta14 - Uso de NumPy, Pandas y Flask | Desarrollado en Codespaces</p>
+    </footer>
+</body>
+</html>
